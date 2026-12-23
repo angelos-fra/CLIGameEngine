@@ -19,7 +19,7 @@ class XPos {
     }
 
   public:
-    [[nodiscard]] Coordinate get() const noexcept {return x;}
+    [[nodiscard]] Coordinate get() const noexcept {return m_xCoor;}
 
   private:
     Coordinate m_xCoor{};
@@ -37,7 +37,7 @@ class YPos {
     }
 
   public:
-    [[nodiscard]] Coordinate get() const noexcept {return y;}
+    [[nodiscard]] Coordinate get() const noexcept {return m_yCoor;}
 
   private:
     Coordinate m_yCoor{};

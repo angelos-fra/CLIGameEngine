@@ -19,12 +19,12 @@ class IWindow {
     virtual void close() = 0;
 
     // Dimensions
-    virtual PosX getWidth()  const noexcept = 0;
-    virtual PosY getHeight() const noexcept = 0;
+    //virtual RendererSpecificationPkg::XPos getWidth()  const noexcept = 0;
+    //virtual RendererSpecificationPkg::YPos getHeight() const noexcept = 0;
 
     // Drawing Primitives
     virtual void clear() = 0;
-    virtual void drawCharacter(PosX x, PosY y, char character) = 0;
+    //virtual void drawCharacter(RendererSpecificationPkg::XPos x, RendererSpecificationPkg::YPos y, char character) = 0;
 
     // Presentation
     virtual void present() = 0;

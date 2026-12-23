@@ -8,7 +8,7 @@ namespace WindowImplementationPkg {
 class CursesWindow : public WindowSpecificationPkg::IWindow {
   public:
     CursesWindow() = default;
-    CursesWindow(WindowSpecificationPkg::Width width, WindowSpecificationPkg::Height height) : m_width{width}, m_height{height} {};
+    CursesWindow(WindowSpecificationPkg::Width width, WindowSpecificationPkg::Height height);
 
   public:
   
@@ -17,12 +17,12 @@ class CursesWindow : public WindowSpecificationPkg::IWindow {
     void close() override;
 
     // Dimensions
-    PosX getWidth()  const noexcept override;
-    PosY getHeight() const noexcept override;
+    //RendererSpecificationPkg::XPos getWidth()  const noexcept override;
+    //RendererSpecificationPkg::YPos getHeight() const noexcept override;
 
     // Drawing Primitives
     void clear() override;
-    void drawCharacter(PosX x, PosY y, char character) override;
+    //void drawCharacter(RendererSpecificationPkg::XPos x, RendererSpecificationPkg::YPos y, char character) override;
 
     // Presentation
     void present() override;

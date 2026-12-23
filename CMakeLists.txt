@@ -1,0 +1,90 @@
+cmake_minimum_required(VERSION 3.16)
+
+project (CLIGameEngine
+  VERSION 1.0.0
+  LANGUAGES CXX
+)
+
+# ---------------------
+# Engine module, common
+# ---------------------
+
+add_library(engine_common INTERFACE)
+
+target_include_directories(engine_common
+  INTERFACE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/common
+)
+
+# --------------------------------
+# Engine module, window sub-system
+# --------------------------------
+
+add_library(engine_window
+  src/engine/window/src/CursesWindow.cxx
+)
+
+target_include_directories(engine_window
+  PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/export
+
+  PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/include
+)
+
+target_link_libraries(engine_window
+  PUBLIC engine_common
+)
+
+# ----------------------------------
+# Engine module, renderer sub-system
+# ----------------------------------
+
+add_library(engine_renderer
+  src/engine/renderer/src/Renderer.cxx)
+
+target_include_directories(engine_renderer
+  PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/renderer/export
+
+  PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/renderer/include
+)
+
+target_link_libraries(engine_renderer
+  PRIVATE
+    engine_window
+
+  PUBLIC
+    engine_common
+)
+
+
+# -----------
+# Application
+# -----------
+
+add_executable(application
+  src/main.cxx
+)
+
+target_include_directories(application
+  PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/renderer/include
+)
+
+target_link_libraries(application
+  PRIVATE
+    engine_renderer
+    engine_window
+    engine_common
+)
+
+# -----------------
+# C++ configuration
+# -----------------
+
+target_compile_features(application PRIVATE cxx_std_20)
+target_compile_features(engine_renderer PRIVATE cxx_std_20)
+
