@@ -20,20 +20,24 @@ target_include_directories(engine_common
 # Engine module, window sub-system
 # --------------------------------
 
+find_package(Curses REQUIRED)
+
 add_library(engine_window
-  src/engine/window/src/CursesWindow.cxx
+  src/engine/window/curses/src/CursesWindow.cxx
 )
 
 target_include_directories(engine_window
   PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/export
+    ${CURSES_INCLUDE_DIR}
 
   PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/curses/src
 )
 
 target_link_libraries(engine_window
   PUBLIC engine_common
+  PUBLIC ${CURSES_LIBRARIES}
 )
 
 # ----------------------------------
@@ -70,7 +74,7 @@ add_executable(application
 
 target_include_directories(application
   PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/curses/src
     ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/renderer/include
 )
 
