@@ -5,6 +5,24 @@ project (CLIGameEngine
   LANGUAGES CXX
 )
 
+# ----------------------------
+# App module, scene sub-system
+# ----------------------------
+
+add_library(app_scene
+  src/app/scene/src/SceneManager.cxx
+)
+
+target_include_directories(app_scene
+  PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/app/scene/include
+)
+
+target_link_libraries(app_scene
+  PUBLIC
+    engine_renderer
+)
+
 # ---------------------
 # Engine module, common
 # ---------------------
@@ -63,7 +81,6 @@ target_link_libraries(engine_renderer
     engine_common
 )
 
-
 # -----------
 # Application
 # -----------
@@ -76,10 +93,12 @@ target_include_directories(application
   PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/window/curses/src
     ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/renderer/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/app/scene/include
 )
 
 target_link_libraries(application
   PRIVATE
+    app_scene
     engine_renderer
     engine_window
     engine_common

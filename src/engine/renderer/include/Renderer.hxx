@@ -12,7 +12,7 @@ class Renderer : public RendererSpecificationPkg::IRenderer {
     Renderer(WindowSpecificationPkg::IWindow& win) : m_window(win) {};
   
   public:
-    void drawText(RendererSpecificationPkg::XPos x, RendererSpecificationPkg::YPos y, std::string_view text);
+    void drawText(RendererSpecificationPkg::XPos x, RendererSpecificationPkg::YPos y, std::string_view text) override;
 
   private:
     WindowSpecificationPkg::IWindow& m_window;
