@@ -20,7 +20,24 @@ target_include_directories(app_scene
 
 target_link_libraries(app_scene
   PUBLIC
+    engine_input
     engine_renderer
+)
+
+# --------------------
+# Engine module, input
+# --------------------
+
+find_package(Curses REQUIRED)
+
+add_library(engine_input
+  src/engine/input/curses/CursesInputReader.cxx)
+
+target_include_directories(engine_input
+  PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/input/export
+    ${CURSES_INCLUDE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine/input/curses
 )
 
 # ---------------------
@@ -99,6 +116,7 @@ target_include_directories(application
 target_link_libraries(application
   PRIVATE
     app_scene
+    engine_input
     engine_renderer
     engine_window
     engine_common
