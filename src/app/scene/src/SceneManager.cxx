@@ -1,8 +1,6 @@
 #include "SceneManager.hxx"
 
-#include <string_view>
-
-using namespace std::string_view_literals;
+#include "IScene.hxx"
 
 namespace SceneImplementationPkg {
 
@@ -12,7 +10,11 @@ namespace SceneImplementationPkg {
 
   SceneManager::SceneManager::~SceneManager() {}
 
+  void SceneManager::push_scene(SceneSpecificationPkg::IScene* scene) {m_currentScene = scene;}
+
   void SceneManager::run() {
-    m_renderer.drawText(RendererSpecificationPkg::XPos(1), RendererSpecificationPkg::YPos(1), "Hello world"sv);
+    while (m_currentScene->has_attention()) {
+      m_currentScene->render(&m_renderer);
+    }
   }
 }

@@ -11,10 +11,12 @@ project (CLIGameEngine
 
 add_library(app_scene
   src/app/scene/src/SceneManager.cxx
+  src/app/scene/src/MainScene.cxx
 )
 
 target_include_directories(app_scene
   PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/app/scene/export
     ${CMAKE_CURRENT_SOURCE_DIR}/src/app/scene/include
 )
 
